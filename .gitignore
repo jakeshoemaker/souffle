@@ -2,6 +2,7 @@
 node_modules/
 .turbo/
 
+.envrc
 .env
 .env.production
 .env.staging
