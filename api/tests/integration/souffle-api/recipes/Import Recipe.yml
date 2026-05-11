@@ -1,0 +1,83 @@
+info:
+  name: Import Recipe
+  type: http
+  seq: 1
+  tags:
+    - recipes
+
+http:
+  method: POST
+  url: "{{souffleBaseUrl}}/api/v1/recipes/import"
+  body:
+    type: json
+    data: |-
+      {
+        "url": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Successful Response
+    request:
+      url: "{{baseUrl}}/api/v1/recipes/import"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "url": ""
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "data": "",
+            "message": ""
+          }
+  - name: 422 Response
+    description: Validation Error
+    request:
+      url: "{{baseUrl}}/api/v1/recipes/import"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "url": ""
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "detail": [
+              {
+                "loc": [],
+                "msg": "",
+                "type": "",
+                "input": "",
+                "ctx": {}
+              }
+            ]
+          }
+
+docs: Import a recipe from a URL using the recipe agent.
